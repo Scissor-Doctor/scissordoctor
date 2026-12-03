@@ -46,10 +46,6 @@ export default function Home() {
           <div><span className="note-icon"><Icon name="shield"/></span><h3>불만족 시 100% 환불</h3><p>수리 결과에 대한 책임을 약속합니다.<br/>불편한 점이 있다면 연락해주세요.</p></div>
         </div>
       </section>
-      <section className="featured-products"><div className="section-heading"><div><p className="eyebrow">가위닥터 상품</p><h2>손에 맞는 미용 도구</h2></div><Link className="text-link" href="/products">전체 상품 보기</Link></div><div className="catalog-grid">{featuredProducts.map(product => <ProductCard product={product} key={product.id}/>)}</div></section>
-      <section id="about" className="about"><div className="heritage-image">
-        <Image src="/images/scissor-doctor-portrait-autumn.png" alt="가위닥터 장인 소개 초상화" fill sizes="(max-width: 760px) 100vw, 48vw"/>
-      </div><div className="heritage-copy"><p className="eyebrow">SINCE 1995 · 30년, 가위와 함께한 시간</p><h2>한 길을 걸어온 장인.<br/>그 곁의 약 1,000명.</h2><p>안녕하세요. 가위닥터 사사끼, 대표 김태희입니다.<br/>30년 동안 쌓아온 경험으로 가위날을 정교하게 복원합니다.<br/>손에 익은 가위가 제 역할을 할 수 있도록,<br/>오늘도 가위 하나에 집중합니다.</p><span className="brand-sign">가위닥터 사사끼</span><p className="owner">대표 김태희 · 사사끼 코리아 가위 A/S 센터</p></div></section>
       <section id="repair-process" className="repair-process" aria-labelledby="repair-process-title">
         <div className="section-heading"><div><p className="eyebrow">수리 접수 안내</p><h2 id="repair-process-title">맡기기 전 상담부터, 수리 후 반송까지.</h2></div><p>택배를 보내기 전, 먼저 전화해주세요.</p></div>
         <ol className="repair-steps">
@@ -60,6 +56,10 @@ export default function Home() {
         </ol>
         <div className="process-contact"><p>작업 기간과 배송비는 접수 상담 시 확인해주세요.</p><a className="text-link" href="tel:01065644992">접수 상담 010-6564-4992</a></div>
       </section>
+      <section className="featured-products"><div className="section-heading"><div><p className="eyebrow">가위닥터 상품</p><h2>손에 맞는 미용 도구</h2></div><Link className="text-link" href="/products">전체 상품 보기</Link></div><div className="catalog-grid">{featuredProducts.map(product => <ProductCard product={product} key={product.id}/>)}</div></section>
+      <section id="about" className="about"><div className="heritage-image">
+        <Image src="/images/scissor-doctor-portrait-autumn.png" alt="가위닥터 장인 소개 초상화" fill sizes="(max-width: 760px) 100vw, 48vw"/>
+      </div><div className="heritage-copy"><p className="eyebrow">SINCE 1995 · 30년, 가위와 함께한 시간</p><h2>한 길을 걸어온 장인.<br/>그 곁의 약 1,000명.</h2><p>안녕하세요. 가위닥터 사사끼, 대표 김태희입니다.<br/>30년 동안 쌓아온 경험으로 가위날을 정교하게 복원합니다.<br/>손에 익은 가위가 제 역할을 할 수 있도록,<br/>오늘도 가위 하나에 집중합니다.</p><span className="brand-sign">가위닥터 사사끼</span><p className="owner">대표 김태희 · 사사끼 코리아 가위 A/S 센터</p></div></section>
       <section id="contact" className="contact"><div><p className="eyebrow">가위닥터 사사끼 상담실</p><h2>가위가 예전 같지 않다면.</h2><p>연마·날 복원·수리부터 택배 접수까지 친절하게 안내해드립니다.<br/>가위 종류와 불편한 점을 말씀해주세요.</p><p className="secondary-service">미용·애견 가위 구매 및 현장 출장 판매도 전화로 문의해주세요.</p></div><div className="contact-actions"><a className="phone" href="tel:01065644992" aria-label="가위닥터 사사끼 전화 상담 010-6564-4992"><Icon name="phone"/>010-6564-4992</a><a className="phone" href="tel:01096444689" aria-label="가위닥터 사사끼 전화 상담 010-9644-4689"><Icon name="phone"/>010-9644-4689</a><a className="text-link" href="https://blog.naver.com/kuh4689/222617975844" target="_blank" rel="noopener noreferrer">가위닥터 사사끼 작업 이야기</a></div></section>
     </main>
     <SiteFooter/>
