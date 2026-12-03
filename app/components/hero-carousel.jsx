@@ -5,9 +5,9 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from './ui-icon';
 
 const slides = [
-  { label: '30년 장인의 정밀 연마', title: '가위 수리는 역시,', accent: '가위닥터', description: '미용·애견 가위 연마·수리 · 전국 택배 접수', image: '/images/hero-sharpening-autumn.png', video: '/videos/grooming-hero.mp4', alt: '가을빛이 비치는 작업대의 숫돌과 일자 가위', action: '연마·수리 상담' },
-  { label: '헤어 미용 가위 케어', title: '매일 손에 익은 가위,', accent: '다시 섬세하게.', description: '헤어 미용 가위의 무뎌진 날과 불편한 절삭감을 상담해주세요.', image: '/images/hero-hair-autumn.png', alt: '크림색 린넨과 빗 옆에 놓인 헤어 미용 가위', action: '헤어 가위 상담' },
-  { label: '애견미용 가위 케어', title: '둥근 라인도 부드럽게,', accent: '섬세한 날의 차이.', description: '애견미용 커브 가위도, 가위의 쓰임에 맞춰 정교하게 다듬습니다.', image: '/images/hero-pet-autumn.png', alt: '린넨과 마른 단풍잎 옆에 놓인 애견미용 커브 가위', action: '애견미용 가위 상담' },
+  { label: '가위닥터 사사끼', title: '헤어·애견 가위', accent: '연마·판매 전문', description: '헤어 미용 가위와 애견 미용 가위를 판매하고 연마합니다. 전국 택배 접수.', image: '/images/hero-sharpening-autumn.png', video: '/videos/grooming-hero.mp4', alt: '가을빛이 비치는 작업대의 숫돌과 일자 가위', action: '연마·구매 상담' },
+  { label: '헤어 미용 가위', title: '헤어 미용 가위', accent: '연마와 구매', description: '커트에 쓰는 일자 가위부터 숱가위까지. 새 가위 구매와 쓰던 가위 연마를 상담하세요.', image: '/images/hero-hair-autumn.png', alt: '크림색 린넨과 빗 옆에 놓인 헤어 미용 가위', action: '헤어 가위 상담' },
+  { label: '애견 미용 가위', title: '애견 미용 가위', accent: '연마와 구매', description: '애견 미용에 쓰는 일자·커브·요술가위를 살펴보고, 손에 익은 가위는 연마를 맡겨보세요.', image: '/images/hero-pet-autumn.png', alt: '린넨과 마른 단풍잎 옆에 놓인 애견미용 커브 가위', action: '애견 가위 상담' },
 ];
 
 export default function HeroCarousel() {
@@ -54,11 +54,11 @@ export default function HeroCarousel() {
     setActive((value + slides.length) % slides.length);
   }
 
-  return <section className="hero-carousel" aria-label="가위닥터 가위 케어 광고" aria-roledescription="캐러셀" tabIndex={0}
+  return <section className="hero-carousel" aria-label="헤어·애견 미용 가위 연마와 판매 안내" aria-roledescription="캐러셀" tabIndex={0}
     onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
     onKeyDown={event => { if (event.target !== event.currentTarget) return; if (event.key === 'ArrowRight') { event.preventDefault(); goTo(active + 1); } if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(active - 1); } }}>
-    <h1 className="sr-only">가위 수리는 역시, 가위닥터 사사끼</h1>
+    <h1 className="sr-only">헤어·애견 미용 가위 연마·판매 전문, 가위닥터 사사끼</h1>
     <div className="carousel-viewport">
       <div className="carousel-track" style={{ transform: `translateX(-${active * 100}%)` }}>
         {slides.map((slide, index) => <div className="carousel-slide" key={slide.image} role="group" aria-roledescription="슬라이드" aria-label={`${index + 1} / ${slides.length}: ${slide.label}`} aria-hidden={active !== index} inert={active !== index}>
@@ -66,8 +66,7 @@ export default function HeroCarousel() {
             <p className="eyebrow"><Icon name="scissors"/>{slide.label}</p>
             <h2>{slide.title}<br/><span>{slide.accent}</span></h2>
             <p className="carousel-description">{slide.description}</p>
-            <p className="carousel-caption">헤어 미용 가위부터 애견미용 가위까지 섬세하게</p>
-            <div className="carousel-actions"><a className="button" href="tel:01065644992"><Icon name="phone"/>{slide.action}</a><a className="text-link" href="#repair-process">접수 안내</a></div>
+            <div className="carousel-actions"><a className="button" href="tel:01065644992"><Icon name="phone"/>{slide.action}</a><a className="text-link" href="/products">미용 가위 보기</a></div>
           </div>
           <div className="carousel-image" onPointerDown={event => { startPoint.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }}
             onPointerCancel={() => { startPoint.current = null; }}
@@ -90,7 +89,7 @@ export default function HeroCarousel() {
       </div>
     </div>
     <div className="carousel-toolbar">
-      <span className="carousel-region">전국 및 부산 가위 연마 · 사사끼 코리아 A/S 센터</span>
+      <span className="carousel-region">부산 가위닥터 사사끼 · 전국 연마·수리 택배 접수</span>
       <div className="carousel-controls">
         <button type="button" onClick={() => goTo(active - 1)} aria-label="이전 광고">←</button>
         <div className="carousel-dots" aria-label="광고 선택">{slides.map((slide, index) => <button type="button" key={slide.image} aria-label={`${index + 1}번 광고: ${slide.label}`} aria-current={active === index ? 'true' : undefined} className={active === index ? 'is-active' : ''} onClick={() => goTo(index)}><span/></button>)}</div>
