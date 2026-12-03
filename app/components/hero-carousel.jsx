@@ -50,13 +50,12 @@ export default function HeroCarousel() {
             <h2>{slide.title}<br/><span>{slide.accent}</span></h2>
             <p className="carousel-description">{slide.description}</p>
             <p className="carousel-caption">헤어 미용 가위부터 애견미용 가위까지 섬세하게</p>
-            <div className="carousel-actions"><a className="button" href="tel:01065644992"><Icon name="phone"/>{slide.action}</a><a className="text-link" href="#repair-process">접수 안내 ↗</a></div>
+            <div className="carousel-actions"><a className="button" href="tel:01065644992"><Icon name="phone"/>{slide.action}</a><a className="text-link" href="#repair-process">접수 안내</a></div>
           </div>
           <div className="carousel-image" onPointerDown={event => { startPoint.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }}
             onPointerCancel={() => { startPoint.current = null; }}
             onPointerUp={event => { const start = startPoint.current; startPoint.current = null; if (!start) return; const dx = event.clientX - start.x; const dy = event.clientY - start.y; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) goTo(active + (dx < 0 ? 1 : -1)); }}>
-            <Image src={slide.image} alt={slide.alt} fill priority={index === 0} sizes="(max-width: 700px) calc(100vw - 48px), (max-width: 1000px) 48vw, 520px" draggable={false}/>
-            <span className="carousel-image-label">G A W I  D O C T O R <span>SCISSOR CARE</span></span>
+            <Image src={slide.image} alt={slide.alt} fill priority={index === 0} sizes="100vw" draggable={false}/>
           </div>
         </div>)}
       </div>
