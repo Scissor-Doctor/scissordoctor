@@ -63,6 +63,16 @@
 
 .editorial-home .carousel-image img { object-position: center 54%; }
 
+.editorial-home .carousel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  pointer-events: none;
+}
+
 .editorial-home .carousel-image::after {
   background: linear-gradient(90deg, #111910dd, #11191088 52%, #11191033);
 }
