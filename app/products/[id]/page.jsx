@@ -10,7 +10,23 @@ import { money, purchaseUrl } from '../../../lib/catalog-utils';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return listedProducts.map(product => ({ id: product.id })); }
-export async function generateMetadata({ params }) { const { id } = await params; const product = getProduct(id); return product ? { title: `${product.name} | 가위닥터`, description: `${product.name} 상품 정보와 구매 안내`, openGraph: { title: product.name, description: '가위닥터 사사끼 미용 가위·용품 구매 안내', images: [{ url: product.image }] } } : { title: '상품을 찾을 수 없습니다 | 가위닥터' }; }
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const product = getProduct(id);
+  if (!product) return { title: '상품을 찾을 수 없습니다 | 가위닥터' };
+
+  return {
+    title: `${product.name} | 가위닥터`,
+    description: `${product.name} 상품 정보와 구매 안내`,
+    alternates: { canonical: `/products/${encodeURIComponent(product.id)}` },
+    openGraph: {
+      title: product.name,
+      description: '가위닥터 사사끼 미용 가위·용품 구매 안내',
+      images: [{ url: product.image }],
+    },
+  };
+}
+
 export default async function ProductPage({ params }) {
   const { id } = await params;
   const product = getProduct(id);

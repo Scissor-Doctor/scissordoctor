@@ -4,7 +4,7 @@ import SiteFooter from '../components/site-footer';
 import ProductList from '../components/product-list';
 import { listedProducts, importedAt } from '../../lib/catalog';
 
-export const metadata = { title: '헤어·애견 미용 가위 판매 | 가위닥터 사사끼', description: '헤어 미용과 애견 미용에 쓰는 일자·커브·숱·요술가위와 미용용품을 살펴보세요. 구매는 스마트스토어에서 할 수 있습니다.' };
+export const metadata = { alternates: { canonical: '/products' }, title: '헤어·애견 미용 가위 판매 | 가위닥터 사사끼', description: '헤어 미용과 애견 미용에 쓰는 일자·커브·숱·요술가위와 미용용품을 살펴보세요. 구매는 스마트스토어에서 할 수 있습니다.' };
 export default function ProductsPage() {
   return <><SiteHeader/><main className="catalog-main"><ol className="catalog-breadcrumb"><li><Link href="/">홈</Link></li><li aria-current="page">미용 가위</li></ol>
     <div className="catalog-intro"><p className="eyebrow">가위닥터 사사끼</p><h1>헤어·애견 미용 가위</h1><p>일자·커브·숱·요술가위와 미용용품을 살펴보세요.<br/>스마트스토어에서 구매하실 수 있습니다. 가위 선택이 고민되면 전화로 상담하세요.</p></div>

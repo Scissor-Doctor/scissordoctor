@@ -8,6 +8,10 @@ import ProductCard from './components/product-card';
 import Link from 'next/link';
 import { featuredProducts } from '../lib/catalog';
 
+export const metadata = {
+  alternates: { canonical: '/' },
+};
+
 export default function Home() {
   return <div className="editorial-home">
     <SiteHeader/>
